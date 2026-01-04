@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improved Button UI Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .design-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 24px;
+            color: #1a1a1a;
+            font-size: 24px;
+        }
+
+        h3 {
+            margin-bottom: 16px;
+            margin-top: 32px;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .label {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .label.old {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        /* ========================================
+           ORIGINAL DESIGN (PROBLEMATIC)
+        ======================================== */
+        .old-design {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .old-btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid;
+        }
+
+        .old-btn.reset {
+            background: white;
+            border-color: #ef5350;
+            color: #ef5350;
+        }
+
+        .old-btn.load {
+            background: #ff9800;
+            border-color: #ff9800;
+            color: white;
+        }
+
+        .old-btn.calculate {
+            background: #5c9ce6;
+            border-color: #5c9ce6;
+            color: white;
+        }
+
+        /* ========================================
+           IMPROVED DESIGN - OPTION 1: Grouped Layout
+        ======================================== */
+        .improved-design-1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .button-group.secondary {
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        /* Primary action button */
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Secondary action button */
+        .btn-secondary {
+            background: #f97316;
+            color: white;
+            box-shadow: 0 2px 4px rgba(249, 115, 22, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: #ea580c;
+            box-shadow: 0 4px 8px rgba(249, 115, 22, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Tertiary/Ghost buttons for less important actions */
+        .btn-ghost {
+            background: transparent;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-ghost:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            color: #475569;
+        }
+
+        /* Destructive action button */
+        .btn-danger {
+            background: transparent;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        /* ========================================
+           IMPROVED DESIGN - OPTION 2: Dropdown for Secondary Actions
+        ======================================== */
+        .improved-design-2 {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            padding: 12px 16px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #64748b;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dropdown-btn:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 48px;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            z-index: 1;
+            padding: 8px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-radius: 6px;
+            color: #334155;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dropdown-item:hover {
+            background: #f1f5f9;
+        }
+
+        .dropdown-item.danger {
+            color: #dc2626;
+        }
+
+        .dropdown-item.danger:hover {
+            background: #fef2f2;
+        }
+
+        /* ========================================
+           IMPROVED DESIGN - OPTION 3: Card-based Action Layout
+        ======================================== */
+        .improved-design-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .action-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .action-card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .action-card-desc {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .action-card .btn {
+            margin-top: 8px;
+        }
+
+        /* Icons */
+        .icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .improved-design-1 {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .notes {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 16px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+
+        .notes h4 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .notes ul {
+            margin-left: 20px;
+            color: #1e40af;
+        }
+
+        .notes li {
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Original Design -->
+        <div class="design-section">
+            <span class="label old">❌ CURRENT DESIGN (PROBLEMATIC)</span>
+            <h2>Original Button Layout</h2>
+            <div class="old-design">
+                <button class="old-btn reset">Resetuj</button>
+                <button class="old-btn reset">Resetuj sekcję</button>
+                <button class="old-btn load">Wczytaj przykład</button>
+                <button class="old-btn calculate">Oblicz</button>
+            </div>
+            <div class="notes">
+                <h4>Problems:</h4>
+                <ul>
+                    <li>No clear visual hierarchy - all buttons compete for attention</li>
+                    <li>Two similar "reset" actions side by side cause confusion</li>
+                    <li>Destructive actions (reset) have too much prominence</li>
+                    <li>Not responsive - will break on mobile devices</li>
+                    <li>Unclear which action is primary</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Improved Design Option 1 -->
+        <div class="design-section">
+            <span class="label">✅ OPTION 1: RECOMMENDED</span>
+            <h2>Grouped Layout with Clear Hierarchy</h2>
+            <div class="improved-design-1">
+                <div class="button-group secondary">
+                    <button class="btn btn-ghost">
+                        <span class="icon">↻</span>
+                        Resetuj sekcję
+                    </button>
+                    <button class="btn btn-danger">
+                        <span class="icon">⟲</span>
+                        Resetuj wszystko
+                    </button>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary">
+                        <span class="icon">📄</span>
+                        Wczytaj przykład
+                    </button>
+                    <button class="btn btn-primary">
+                        <span class="icon">⚡</span>
+                        Oblicz
+                    </button>
+                </div>
+            </div>
+            <div class="notes">
+                <h4>Improvements:</h4>
+                <ul>
+                    <li><strong>Clear visual hierarchy:</strong> Primary action (Oblicz) is most prominent</li>
+                    <li><strong>Logical grouping:</strong> Destructive actions on left, constructive on right</li>
+                    <li><strong>Better labeling:</strong> "Resetuj wszystko" is clearer than just "Resetuj"</li>
+                    <li><strong>Icons for clarity:</strong> Visual cues help users understand actions faster</li>
+                    <li><strong>Responsive design:</strong> Adapts to mobile screens</li>
+                    <li><strong>Reduced prominence of destructive actions:</strong> Ghost button style</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Improved Design Option 2 -->
+        <div class="design-section">
+            <span class="label">✅ OPTION 2: COMPACT</span>
+            <h2>Dropdown Menu for Secondary Actions</h2>
+            <div class="improved-design-2">
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        <span class="icon">⋮</span>
+                        Więcej opcji
+                    </button>
+                    <div class="dropdown-content">
+                        <div class="dropdown-item">
+                            <span class="icon">📄</span>
+                            Wczytaj przykład
+                        </div>
+                        <div class="dropdown-item">
+                            <span class="icon">↻</span>
+                            Resetuj sekcję
+                        </div>
+                        <div class="dropdown-item danger">
+                            <span class="icon">⟲</span>
+                            Resetuj wszystko
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary">
+                    <span class="icon">⚡</span>
+                    Oblicz
+                </button>
+            </div>
+            <div class="notes">
+                <h4>Improvements:</h4>
+                <ul>
+                    <li><strong>Cleaner interface:</strong> Reduces visual clutter</li>
+                    <li><strong>Focus on primary action:</strong> "Oblicz" is the clear CTA</li>
+                    <li><strong>Progressive disclosure:</strong> Secondary actions hidden until needed</li>
+                    <li><strong>Better for complex forms:</strong> Keeps focus on main workflow</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Improved Design Option 3 -->
+        <div class="design-section">
+            <span class="label">✅ OPTION 3: CONTEXTUAL</span>
+            <h2>Card-Based Action Layout</h2>
+            <div class="improved-design-3">
+                <div class="action-card">
+                    <div class="action-card-title">🎯 Główna akcja</div>
+                    <div class="action-card-desc">
+                        Wykonaj obliczenia na podstawie wprowadzonych danych
+                    </div>
+                    <button class="btn btn-primary">
+                        <span class="icon">⚡</span>
+                        Oblicz wynik
+                    </button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-card-title">📚 Przykład</div>
+                    <div class="action-card-desc">
+                        Wczytaj przykładowe dane do formularza
+                    </div>
+                    <button class="btn btn-secondary">
+                        <span class="icon">📄</span>
+                        Wczytaj przykład
+                    </button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-card-title">🔄 Resetowanie</div>
+                    <div class="action-card-desc">
+                        Wyczyść formularz lub bieżącą sekcję
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-ghost" style="flex: 1;">
+                            Sekcja
+                        </button>
+                        <button class="btn btn-danger" style="flex: 1;">
+                            Wszystko
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="notes">
+                <h4>Improvements:</h4>
+                <ul>
+                    <li><strong>Contextual information:</strong> Users understand what each action does</li>
+                    <li><strong>Better discoverability:</strong> All options are visible with context</li>
+                    <li><strong>Educational:</strong> Good for complex or infrequent workflows</li>
+                    <li><strong>Scalable:</strong> Easy to add more actions without clutter</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
